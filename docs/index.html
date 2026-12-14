@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Step through a tiny programming language and inspect variables, conditions and output.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>TinyTrace — Step through code</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#editor">Skip to editor</a>
+  <header class="header">
+    <div class="shell bar">
+      <a class="brand" href="./"><span class="logo" aria-hidden="true">›_</span>TinyTrace</a>
+      <a class="source" href="https://github.com/PhongHocCode2711/tinytrace-language">Source <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Step through code.</h1>
+      <p>Follow each instruction, see variables change, and find where a program fails.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="editor-title">
+        <div class="panel-head">
+          <h2 id="editor-title">Program</h2>
+          <div class="editor-actions">
+            <label class="sr-only" for="examples">Examples</label>
+            <select id="examples">
+              <option value="sum">Sum a sequence</option>
+              <option value="gcd">Greatest common divisor</option>
+              <option value="branch">Choose a branch</option>
+              <option value="error">Division by zero</option>
+              <option value="custom" disabled>Custom program</option>
+            </select>
+            <button type="button" class="button primary" id="trace">Trace program</button>
+          </div>
+        </div>
+        <div class="editor-body">
+          <div id="gutter" class="gutter" aria-hidden="true"></div>
+          <label class="sr-only" for="editor">Program source</label>
+          <textarea id="editor" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12000" aria-describedby="editor-help"></textarea>
+        </div>
+        <p id="editor-help" class="editor-help">Use <code>let</code>, <code>print</code>, <code>if</code>, and <code>while</code>. End statements with <code>;</code>.</p>
+      </section>
+      <section class="panel inspector" aria-labelledby="trace-title">
+        <div class="panel-head"><h2 id="trace-title">Execution trace</h2><span class="location" id="source-location" hidden></span></div>
+        <div class="trace-body">
+          <p id="step-action" class="step-action" role="status">Trace a program to begin.</p>
+          <div class="step-controls">
+            <button type="button" id="back" class="button secondary">← Back</button>
+            <button type="button" id="next" class="button secondary">Next →</button>
+            <button type="button" id="end" class="button secondary">Go to end</button>
+          </div>
+          <div class="step-position">
+            <label class="sr-only" for="scrubber">Trace position</label>
+            <input type="range" id="scrubber" min="0" max="0" value="0">
+            <output id="step-count" for="scrubber">0 / 0</output>
+          </div>
+          <p id="trace-error" class="trace-error" role="alert" hidden></p>
+          <div class="readout">
+            <section aria-labelledby="variables-title">
+              <h3 id="variables-title">Variables</h3>
+              <dl class="variables" id="variables"></dl>
+            </section>
+            <section aria-labelledby="output-title">
+              <h3 id="output-title">Output</h3>
+              <pre class="output" id="output"></pre>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="footnote">Programs run in this tab with a 400-step limit.</p>
+  </main>
+  <noscript>Enable JavaScript to run the trace.</noscript>
+</body>
+</html>
