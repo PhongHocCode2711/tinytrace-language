@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Step through a tiny programming language and inspect variables, conditions and output.">
+  <meta name="description" content="Step through a tiny programming language, set breakpoints and compare variable values across loop iterations.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>TinyTrace — Step through code</title>
   <link rel="icon" href="data:,">
@@ -40,11 +40,11 @@
           </div>
         </div>
         <div class="editor-body">
-          <div id="gutter" class="gutter" aria-hidden="true"></div>
+          <div id="gutter" class="gutter" role="group" aria-label="Line breakpoints"></div>
           <label class="sr-only" for="editor">Program source</label>
           <textarea id="editor" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12000" aria-describedby="editor-help"></textarea>
         </div>
-        <p id="editor-help" class="editor-help">Use <code>let</code>, <code>print</code>, <code>if</code>, and <code>while</code>. End statements with <code>;</code>.</p>
+        <p id="editor-help" class="editor-help">Select a line number to toggle a breakpoint. In the editor, press <kbd>F9</kbd> to toggle or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to trace.</p>
       </section>
       <section class="panel inspector" aria-labelledby="trace-title">
         <div class="panel-head"><h2 id="trace-title">Execution trace</h2><span class="location" id="source-location" hidden></span></div>
@@ -61,6 +61,18 @@
             <output id="step-count" for="scrubber">0 / 0</output>
           </div>
           <p id="trace-error" class="trace-error" role="alert" hidden></p>
+          <section class="breakpoints" aria-labelledby="breakpoints-title">
+            <div class="breakpoint-head">
+              <h3 id="breakpoints-title">Breakpoints</h3>
+              <button type="button" id="clear-stops" hidden>Clear all</button>
+            </div>
+            <p id="stop-hint" class="stop-hint" role="status"></p>
+            <div id="markers" class="markers"></div>
+            <div id="jump-controls" class="step-controls" hidden>
+              <button type="button" id="prev-stop" class="button secondary">← Previous hit</button>
+              <button type="button" id="next-stop" class="button secondary">Next hit →</button>
+            </div>
+          </section>
           <div class="readout">
             <section aria-labelledby="variables-title">
               <h3 id="variables-title">Variables</h3>
@@ -74,7 +86,7 @@
         </div>
       </section>
     </div>
-    <p class="footnote">Programs run in this tab with a 400-step limit.</p>
+    <p class="footnote">Use <code>let</code>, <code>print</code>, <code>if</code> and <code>while</code>. End statements with <code>;</code>. Programs run in this tab with a 400-step limit.</p>
   </main>
   <noscript>Enable JavaScript to run the trace.</noscript>
 </body>

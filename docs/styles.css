@@ -44,9 +44,12 @@ select { max-width: 100%; }
 .secondary:not(:disabled):hover { background: #334257; }
 .primary { background: var(--mint); border-color: #b7f1d2; color: #152f25; font-weight: 750; }
 .primary:hover { background: #c1f6d9; }
-.editor-body { display: grid; grid-template-columns: 42px minmax(0, 1fr); background: var(--editor); border-block: 1px solid var(--line); }
-.gutter { height: var(--code-height); overflow: hidden; padding-block: 10px; border-right: 1px solid #2a3244; color: #8e9cb6; text-align: right; font: 14px/var(--row) var(--mono); }
-.gutter span { display: block; padding-right: 8px; height: var(--row); }
+.editor-body { display: grid; grid-template-columns: auto minmax(0, 1fr); background: var(--editor); border-block: 1px solid var(--line); }
+.gutter { width: max(50px, calc(var(--digits) * 1ch + 28px)); height: var(--code-height); overflow: hidden; padding: 10px 8px 10px 0; border-right: 1px solid #2a3244; color: #8491a8; white-space: pre; text-align: right; font: 14px/var(--row) var(--mono); }
+.gutter button { display: block; position: relative; width: calc(100% + 8px); padding: 0 8px 0 0; height: var(--row); font: inherit; background: none; border: 0; color: #c5cfe3; text-align: right; outline-offset: -2px; }
+.gutter button::before { content: ""; position: absolute; left: 7px; top: 50%; transform: translateY(-50%); width: 7px; height: 7px; border: 1px solid #65728b; border-radius: 50%; }
+.gutter button:hover, .gutter button:focus-visible { background: #2a3448; }
+.gutter button[aria-pressed="true"]::before { background: #ff9388; border-color: #ffb3a9; box-shadow: 0 0 0 3px #f2897726; }
 .gutter .active { background: #264436; color: #b8f2d4; }
 .gutter .failing { background: #532e38; color: #ffc1ca; }
 #editor { display: block; width: 100%; min-width: 0; height: var(--code-height); margin: 0; padding: 10px 10px; resize: none; border: 0; border-radius: 0; color: #f3f5fb; background: transparent; font: 14px/var(--row) var(--mono); tab-size: 2; }
@@ -71,9 +74,23 @@ code { font-family: var(--mono); color: #c6e5fc; }
 .trace-error { margin: 5px 0 12px; padding: 8px 9px; border: 1px solid #764254; border-radius: 8px; background: #3d2631; color: #ffced5; overflow-wrap: anywhere; font-size: .86rem; }
 .readout { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .readout h3 { font-size: .87rem; margin-bottom: 6px; }
+.breakpoints { margin-bottom: 13px; padding: 10px 12px; background: #141a26; border: 1px solid var(--line); border-radius: 9px; }
+.breakpoint-head { display: flex; justify-content: space-between; align-items: center; }
+.breakpoint-head h3 { font-size: .88rem; }
+#clear-stops { border: none; background: none; padding: 0 3px; color: var(--mint); font-size: .82rem; }
+#clear-stops:hover { text-decoration: underline; }
+.stop-hint { margin-top: 2px; font-size: .82rem; color: var(--muted); }
+.markers:not(:empty) { margin-block: 8px; display: flex; flex-wrap: wrap; gap: 6px; max-height: 87px; overflow: auto; padding: 2px; }
+.markers button { padding: 3px 9px; font: .82rem/1.5 var(--mono); color: #ffbeb5; border: 1px solid #754b50; background: #382831; border-radius: 6px; outline-offset: -2px; }
+.markers [aria-current] { border-color: #ffb4a8; color: #fff3f0; }
+.markers button:hover { background: #563842; }
+kbd { color: #c4d3eb; font: .8rem var(--mono); background: var(--editor); border: 1px solid var(--line); padding: 1px 4px; border-radius: 4px; }
 .variables, .output { margin: 0; padding: 9px; border: 1px solid #323a4d; border-radius: 8px; min-height: 122px; max-height: 222px; overflow: auto; background: var(--editor); font: .85rem/1.55 var(--mono); }
 .variable { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 0; overflow-wrap: anywhere; }
 .variable dd { margin: 0; color: var(--mint); text-align: right; }
+.variable.changed { margin-inline: -5px; padding-inline: 5px; background: #1a372f; border-radius: 4px; }
+.variable .before, .created dd::before { color: #a9c4be; }
+.created dd::before { content: "new "; font-size: .75rem; }
 .output { white-space: pre-wrap; overflow-wrap: anywhere; color: #eaf8fc; }
 .empty { color: var(--muted); }
 .footnote { padding-inline: 0; margin-bottom: 18px; }
@@ -86,5 +103,6 @@ code { font-family: var(--mono); color: #c6e5fc; }
 @media (max-width: 390px) {
   .panel-head, .trace-body { padding-inline: 10px; }
   .gutter { font-size: 12px; }
-  .editor-body { grid-template-columns: 31px minmax(0, 1fr); }
+  .gutter { min-width: 42px; }
+  .step-controls .button { padding-inline: 7px; }
 }
