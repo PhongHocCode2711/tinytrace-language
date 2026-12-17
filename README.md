@@ -2,17 +2,23 @@
 
 TinyTrace runs a small programming language and lets you step through a program in the browser. Follow assignments, loop conditions and branches to see how variables and output change.
 
-**JavaScript · Lexer, parser and interpreter · No runtime packages**
+[Try TinyTrace](https://phonghoccode2711.github.io/tinytrace-language/) · [Interpreter](docs/engine.js) · [Tests](tests/engine.test.js)
 
-![TinyTrace stops on the final print statement with total set to 15 and recorded output on the right](screenshots/trace.png)
+[![TinyTrace stops on the final print statement with total set to 15 and recorded output on the right](screenshots/trace.png)](https://phonghoccode2711.github.io/tinytrace-language/)
 
-## Try it locally
+## Try the interpreter
+
+1. Open the [demo](https://phonghoccode2711.github.io/tinytrace-language/) and choose **Sum a sequence**. Click **Next** to watch `n` and `total` change.
+2. Select **Go to end** to see the result, `15`. Use **Back** or drag the slider to inspect an earlier step.
+3. Choose **Division by zero** and jump to the end. The interpreter points to the exact line and column of the error.
+
+## Run locally
+
+The interpreter runs in JavaScript without external packages. Serve the files with Python 3, then open [127.0.0.1:8000](http://127.0.0.1:8000).
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
-
-Open [127.0.0.1:8000](http://127.0.0.1:8000). Choose **Sum a sequence**, use **Next** a few times and jump to the end to see output `15`. Use **Back** and the slider to inspect earlier states. Try **Division by zero** to see how the interpreter reports the exact line and column.
 
 ## The language
 
